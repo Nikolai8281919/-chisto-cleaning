@@ -276,7 +276,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offs
 
 <footer class="ft2"><div class="oh"><b style="font-size:18px" id="fb"></b><span class="mut" id="copy"></span></div>
  <div class="lk"><a data-go="contacts" style="color:var(--tx);font-size:17px;width:100%">Связаться</a><a data-go="services">Услуги</a><a data-go="privacy">Конфиденциальность</a><a data-go="authors">Авторы</a><a data-go="owner">Кабинет</a><a data-go="status" id="fmine" class="hid">Моя заявка</a></div>
- <p class="note" style="margin:10px 0 0;font-size:11px">версия 4 · 16.11</p><div class="tb"><button class="chip sm hid" id="thm">☀️ Светлая тема</button><button class="chip sm" id="inst">⬇ Установить приложение</button></div></footer>
+ <p class="note" style="margin:10px 0 0;font-size:11px">версия 5 · 15.12</p><div class="tb"><button class="chip sm hid" id="thm">☀️ Светлая тема</button><button class="chip sm" id="inst">⬇ Установить приложение</button></div></footer>
 </main>
 <div id="toast"></div>
 <div class="sheet hid" id="sheet"><div class="c"><h3 id="sht"></h3><p id="shp" style="color:var(--tx)"></p><button class="btn" id="shx">Понятно</button></div></div>
@@ -1110,11 +1110,11 @@ var Z={
  kitchen:{n:"Кухня",e:"🍳",t:{
   exp:["Столешница и обеденный стол","Плита снаружи","Раковина и смеситель","Пол: пылесос и влажная уборка","Вынос мусора"],
   keep:["Всё из экспресс-уборки","Фасады кухни снаружи","Фартук и микроволновка снаружи","Холодильник снаружи","Ручки и выключатели"],
-  gen:["Всё из поддерживающей","Жир на фасадах, фартуке и вытяжке","Плита полностью","Шкафы сверху, плинтусы","Радиатор и подоконник"]}},
- bath:{n:"Ванная",e:"🛁",t:{
+  gen:["Всё из поддерживающей уборки","Фасады кухни сверху и снаружи","Обезжиривание фартука, микроволновки снаружи и изнутри","Вытяжка снаружи и жироулавливающие фильтры","Плита, холодильник снаружи, раковина, зоны мусорки и столовых приборов","Стол, стулья, люстры, стены, плинтусы, пол","Влажная мойка окна с внутренней стороны"]},x:["Холодильник изнутри","Морозилка изнутри","Духовка изнутри","Обезжиривание верхней части духовки","Бытовая техника: гриль, блендер, соковыжималка и т.д.","Уборка внутри кухонных шкафчиков","Сложные и хрустальные люстры","Химчистка мягкой мебели и ковров","Мойка окон полностью"]},
+ bath:{n:"Санузел",e:"🛁",t:{
   exp:["Раковина и смеситель","Унитаз","Зеркала","Пол"],
   keep:["Всё из экспресс-уборки","Ванна или душ полностью","Плитка на уровне рук","Двери, ручки, полочки"],
-  gen:["Всё из поддерживающей","Налёт и известковые пятна","Плитка целиком, швы","За унитазом и под ванной","Вентиляционная решётка"]}},
+  gen:["Всё из поддерживающей уборки","Ванна, душевая кабина, унитаз, раковина, смесители","Зеркала, стеклянные поверхности, открытые полки","Стены, двери, ручки, полотенцесушитель, стиральная машина снаружи, пол","Влажная уборка вытяжки"]},x:["Замена герметика","Уборка внутри шкафчиков","Мойка окон"]},
  room:{n:"Комната",e:"🛏️",t:{
   exp:["Пыль с открытых поверхностей","Пол: пылесос и влажная уборка","Заправка кровати"],
   keep:["Всё из экспресс-уборки","Пыль на всех доступных поверхностях","Двери, ручки, выключатели","Плинтусы","Зеркала и стёкла"],
@@ -1130,7 +1130,7 @@ function panel(){
  el("azs").innerHTML=Object.keys(Z).map(function(k){return'<button class="'+(k==zone?"on":"")+'" data-az="'+k+'">'+Z[k].e+" "+Z[k].n+'</button>'}).join("");
  el("ats").innerHTML=Object.keys(T).map(function(k){return'<button class="'+(k==typ?"on":"")+'" data-at="'+k+'">'+T[k][0]+'</button>'}).join("");
  var it=Z[zone].t[typ];
- el("abody").innerHTML='<h3 class="azt">'+Z[zone].n+': что входит</h3><ul class="azl">'+it.map(function(x,i){return'<li'+(i==0&&typ!="exp"?' class="inh"':'')+'>'+x+'</li>'}).join("")+'</ul><div class="azp"><span>'+T[typ][0]+' уборка всей квартиры<small>'+T[typ][2]+'</small></span><b>'+T[typ][1]+'</b></div><button class="btn" data-calc="'+typ+'">Рассчитать стоимость →</button>';
+ el("abody").innerHTML='<h3 class="azt">'+Z[zone].n+': что входит</h3><ul class="azl">'+it.map(function(x,i){return'<li'+(i==0&&typ!="exp"?' class="inh"':'')+'>'+x+'</li>'}).join("")+'</ul>'+(Z[zone].x?'<h3 class="azt" style="margin-top:14px">Доп. услуги (оплачиваются отдельно)</h3><ul class="azl">'+Z[zone].x.map(function(q){return'<li>'+q+'</li>'}).join("")+'</ul>':'')+'<div class="azp"><span>'+T[typ][0]+' уборка всей квартиры<small>'+T[typ][2]+'</small></span><b>'+T[typ][1]+'</b></div><button class="btn" data-calc="'+typ+'">Рассчитать стоимость →</button>';
  var p=el("alb");if(p)[].forEach.call(p.children,function(c){c.classList.toggle("on",c.dataset.az==zone)});
  if(window.__aptSel)window.__aptSel(zone);
 }
